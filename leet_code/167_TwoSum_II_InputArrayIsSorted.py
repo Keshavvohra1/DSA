@@ -1,15 +1,12 @@
 class Solution:
     def twoSum(self, numbers: list[int], target: int) -> list[int]:
-        left = 0
-        right = len(numbers) - 1
-
+        left, right = 0, len(numbers) - 1
         while left < right:
-            total = numbers[left] + numbers[right]
-
-            if total == target:
-                return [left+1, right+1]
-            elif total > target:
-                right -= 1
-            else:
+            s = numbers[left] + numbers[right]
+            if s == target:
+                return [left + 1, right + 1]  # 1-base
+            elif s < target:
                 left += 1
-
+            else:
+                right -= 1
+        return []
